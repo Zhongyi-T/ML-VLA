@@ -236,3 +236,16 @@ __marimo__/
 
 # 本地运行输出与实验缓存
 /runs/
+
+# ML-VLA experiment handoff: exclude payloads and local environments
+/ml-vla-work/data/
+/ml-vla-work/src/
+/ml-vla-work/models/**
+!/ml-vla-work/models/*/
+!/ml-vla-work/models/*/README.md
+!/ml-vla-work/models/*/download_manifest.json
+**/checkpoints/
+*.zip
+/mamba/
+/hf_cache/
+/pip_cache/

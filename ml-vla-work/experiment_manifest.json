@@ -1,0 +1,15 @@
+{
+  "starvla_commit": "3422b9f2387b6f682cf02802904a77b23ab13afd",
+  "simpler_env_commit": "eddb5690749a1e34267807c0f7b5eede323918d7",
+  "maniskill2_commit_recorded": "ef7a4d4fdf4b69f2c2154db5b15b9ac8dfe10682",
+  "weight_artifacts_not_in_git": [
+    {
+      "path": "ml-vla-work/runs/finetune_action_head/checkpoints/final_action_head_only.pt",
+      "bytes": 645974854
+    },
+    {
+      "path": "ml-vla-work/runs/finetune_action_head/checkpoints/final_pytorch_model.pt",
+      "bytes": 10299785654
+    }
+  ]
+}

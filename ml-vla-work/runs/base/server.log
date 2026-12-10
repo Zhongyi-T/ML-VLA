@@ -1,0 +1,62 @@
+/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+11/25 [13:53:31] WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='ur5_robochallenge' has no                 
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+                 WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='arx5_robochallenge' has no                
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+                 WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='dosw1_robochallenge' has no               
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+INFO:root:PolicyServerWrapper: loading framework from /workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt
+INFO:starVLA.model.framework.share_tools:[*] Loading from local checkpoint path `/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt`
+INFO:starVLA.model.framework.share_tools:[*] [apply_config_compat] normalised config from version_id=None to '0.21'
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 24.70it/s]
+INFO:starVLA.model.framework.share_tools:[*] Loading from local checkpoint path `/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt`
+INFO:starVLA.model.framework.share_tools:[*] [apply_config_compat] normalised config from version_id=None to '0.21'
+INFO:starVLA.model.framework.share_tools:[*] Loading from local checkpoint path `/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt`
+INFO:starVLA.model.framework.share_tools:[*] [apply_config_compat] normalised config from version_id=None to '0.21'
+INFO:root:PolicyServerWrapper ready (multi-key): action_chunk_size=16, available_unnorm_keys=['oxe_bridge', 'oxe_rt1'] — clients must pass unnorm_key per request.
+INFO:root:Creating server (host: deepopt-desktop-1, ip: 192.168.1.109)
+INFO:root:server running ... metadata={'env': 'starvla_policy_server', 'ckpt_path': '/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt', 'action_chunk_size': 16, 'available_unnorm_keys': ['oxe_bridge', 'oxe_rt1'], 'default_unnorm_key': None}
+INFO:websockets.server:server listening on 0.0.0.0:10093
+ERROR:websockets.server:opening handshake failed
+Traceback (most recent call last):
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/http11.py", line 138, in parse
+    request_line = yield from parse_line(read_line)
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/http11.py", line 320, in parse_line
+    line = yield from read_line(MAX_LINE_LENGTH)
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/streams.py", line 46, in read_line
+    raise EOFError(f"stream ends after {p} bytes, before end of line")
+EOFError: stream ends after 0 bytes, before end of line
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/server.py", line 547, in parse
+    request = yield from Request.parse(
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/http11.py", line 140, in parse
+    raise EOFError("connection closed while reading HTTP request line") from exc
+EOFError: connection closed while reading HTTP request line
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/asyncio/server.py", line 356, in conn_handler
+    await connection.handshake(
+  File "/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/websockets/asyncio/server.py", line 207, in handshake
+    raise self.protocol.handshake_exc
+websockets.exceptions.InvalidMessage: did not receive a valid HTTP request
+INFO:websockets.server:connection open
+INFO:root:Connection from ('127.0.0.1', 46518) opened
+INFO:starVLA.model.framework.share_tools:[*] Loading from local checkpoint path `/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt`
+INFO:starVLA.model.framework.share_tools:[*] [apply_config_compat] normalised config from version_id=None to '0.21'
+INFO:deployment.model_server.policy_norm_processor:PolicyNormProcessor ready: robot_type=oxe_bridge, unnorm_key=oxe_bridge, action_keys=['action.x', 'action.y', 'action.z', 'action.roll', 'action.pitch', 'action.yaw', 'action.gripper'] (dims=[1, 1, 1, 1, 1, 1, 1]), state_keys=['state.x', 'state.y', 'state.z', 'state.roll', 'state.pitch', 'state.yaw', 'state.pad', 'state.gripper']
+INFO:root:Connection from ('127.0.0.1', 46518) closed
+INFO:websockets.server:connection open
+INFO:root:Connection from ('127.0.0.1', 50122) opened
+INFO:root:Connection from ('127.0.0.1', 50122) closed

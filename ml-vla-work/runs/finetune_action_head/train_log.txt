@@ -1,0 +1,544 @@
+===== [1/3] Build physically isolated Train (900 eps) & Val (100 eps) LeRobot views =====
+Split verified: train=900, val=100, overlap=0
+Built /workspace/ml-vla-work/data/OXE_LEROBOT_TRAIN/bridge_orig_1.0.0_lerobot: episodes=900, frames=32368
+Built /workspace/ml-vla-work/data/OXE_LEROBOT_VAL/bridge_orig_1.0.0_lerobot: episodes=100, frames=3659
+===== [2/3] Write & run action-head fine-tuning script =====
+/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+[registry] DataConfig for robot_type='ur5_robochallenge' has no `embodiment_tag` classvar; defaulting to EmbodimentTag.NEW_EMBODIMENT.
+[registry] DataConfig for robot_type='arx5_robochallenge' has no `embodiment_tag` classvar; defaulting to EmbodimentTag.NEW_EMBODIMENT.
+[registry] DataConfig for robot_type='dosw1_robochallenge' has no `embodiment_tag` classvar; defaulting to EmbodimentTag.NEW_EMBODIMENT.
+Device: Tesla V100-PCIE-32GB | bf16_supported=True
+Building TRAIN dataset (900 episodes)...
+[RANK 0] Calculating dataset statistics for bridge_orig_1.0.0_lerobot (mode=abs)
+Collecting all parquet files...:   0%|          | 0/900 [00:00<?, ?it/s]Collecting all parquet files...:   4%|▍         | 35/900 [00:00<00:02, 349.58it/s]Collecting all parquet files...:  17%|█▋        | 151/900 [00:00<00:00, 825.13it/s]Collecting all parquet files...:  30%|██▉       | 269/900 [00:00<00:00, 986.81it/s]Collecting all parquet files...:  43%|████▎     | 387/900 [00:00<00:00, 1059.42it/s]Collecting all parquet files...:  56%|█████▌    | 505/900 [00:00<00:00, 1099.61it/s]Collecting all parquet files...:  69%|██████▉   | 621/900 [00:00<00:00, 1118.77it/s]Collecting all parquet files...:  81%|████████▏ | 733/900 [00:00<00:00, 817.31it/s] Collecting all parquet files...:  94%|█████████▍| 850/900 [00:00<00:00, 905.36it/s]Collecting all parquet files...: 100%|██████████| 900/900 [00:00<00:00, 938.10it/s]
+Processing modalities:   0%|          | 0/7 [00:00<?, ?it/s]Processing modalities: 100%|██████████| 7/7 [00:00<00:00, 67.27it/s]Processing modalities: 100%|██████████| 7/7 [00:00<00:00, 67.19it/s]
+observation.state
+Computing statistics for observation.state...
+action
+Computing statistics for action...
+timestamp
+Computing statistics for timestamp...
+frame_index
+Computing statistics for frame_index...
+episode_index
+Computing statistics for episode_index...
+index
+Computing statistics for index...
+task_index
+Computing statistics for task_index...
+Getting All Step:   0%|          | 0/900 [00:00<?, ?it/s]Getting All Step:  11%|█▏        | 102/900 [00:00<00:00, 1017.80it/s]Getting All Step:  23%|██▎       | 208/900 [00:00<00:00, 1041.10it/s]Getting All Step:  35%|███▍      | 313/900 [00:00<00:00, 1036.65it/s]Getting All Step:  46%|████▋     | 418/900 [00:00<00:00, 1040.24it/s]Skipping trajectory 4 due to empty language instruction
+Skipping trajectory 12 due to empty language instruction
+Skipping trajectory 13 due to empty language instruction
+Skipping trajectory 17 due to empty language instruction
+Skipping trajectory 27 due to empty language instruction
+Skipping trajectory 31 due to empty language instruction
+Skipping trajectory 32 due to empty language instruction
+Skipping trajectory 41 due to empty language instruction
+Skipping trajectory 42 due to empty language instruction
+Skipping trajectory 43 due to empty language instruction
+Skipping trajectory 46 due to empty language instruction
+Skipping trajectory 61 due to empty language instruction
+Skipping trajectory 66 due to empty language instruction
+Skipping trajectory 67 due to empty language instruction
+Skipping trajectory 69 due to empty language instruction
+Skipping trajectory 70 due to empty language instruction
+Skipping trajectory 71 due to empty language instruction
+Skipping trajectory 72 due to empty language instruction
+Skipping trajectory 74 due to empty language instruction
+Skipping trajectory 75 due to empty language instruction
+Skipping trajectory 80 due to empty language instruction
+Skipping trajectory 82 due to empty language instruction
+Skipping trajectory 87 due to empty language instruction
+Skipping trajectory 90 due to empty language instruction
+Skipping trajectory 91 due to empty language instruction
+Skipping trajectory 94 due to empty language instruction
+Skipping trajectory 95 due to empty language instruction
+Skipping trajectory 103 due to empty language instruction
+Skipping trajectory 106 due to empty language instruction
+Skipping trajectory 109 due to empty language instruction
+Skipping trajectory 110 due to empty language instruction
+Skipping trajectory 111 due to empty language instruction
+Skipping trajectory 112 due to empty language instruction
+Skipping trajectory 123 due to empty language instruction
+Skipping trajectory 124 due to empty language instruction
+Skipping trajectory 125 due to empty language instruction
+Skipping trajectory 126 due to empty language instruction
+Skipping trajectory 133 due to empty language instruction
+Skipping trajectory 135 due to empty language instruction
+Skipping trajectory 137 due to empty language instruction
+Skipping trajectory 142 due to empty language instruction
+Skipping trajectory 154 due to empty language instruction
+Skipping trajectory 160 due to empty language instruction
+Skipping trajectory 162 due to empty language instruction
+Skipping trajectory 164 due to empty language instruction
+Skipping trajectory 172 due to empty language instruction
+Skipping trajectory 180 due to empty language instruction
+Skipping trajectory 190 due to empty language instruction
+Skipping trajectory 194 due to empty language instruction
+Skipping trajectory 196 due to empty language instruction
+Skipping trajectory 197 due to empty language instruction
+Skipping trajectory 207 due to empty language instruction
+Skipping trajectory 211 due to empty language instruction
+Skipping trajectory 212 due to empty language instruction
+Skipping trajectory 214 due to empty language instruction
+Skipping trajectory 216 due to empty language instruction
+Skipping trajectory 219 due to empty language instruction
+Skipping trajectory 220 due to empty language instruction
+Skipping trajectory 227 due to empty language instruction
+Skipping trajectory 233 due to empty language instruction
+Skipping trajectory 239 due to empty language instruction
+Skipping trajectory 241 due to empty language instruction
+Skipping trajectory 244 due to empty language instruction
+Skipping trajectory 245 due to empty language instruction
+Skipping trajectory 248 due to empty language instruction
+Skipping trajectory 249 due to empty language instruction
+Skipping trajectory 251 due to empty language instruction
+Skipping trajectory 255 due to empty language instruction
+Skipping trajectory 257 due to empty language instruction
+Skipping trajectory 259 due to empty language instruction
+Skipping trajectory 260 due to empty language instruction
+Skipping trajectory 262 due to empty language instruction
+Skipping trajectory 263 due to empty language instruction
+Skipping trajectory 265 due to empty language instruction
+Skipping trajectory 269 due to empty language instruction
+Skipping trajectory 273 due to empty language instruction
+Skipping trajectory 274 due to empty language instruction
+Skipping trajectory 275 due to empty language instruction
+Skipping trajectory 279 due to empty language instruction
+Skipping trajectory 285 due to empty language instruction
+Skipping trajectory 288 due to empty language instruction
+Skipping trajectory 289 due to empty language instruction
+Skipping trajectory 294 due to empty language instruction
+Skipping trajectory 295 due to empty language instruction
+Skipping trajectory 296 due to empty language instruction
+Skipping trajectory 297 due to empty language instruction
+Skipping trajectory 302 due to empty language instruction
+Skipping trajectory 304 due to empty language instruction
+Skipping trajectory 305 due to empty language instruction
+Skipping trajectory 309 due to empty language instruction
+Skipping trajectory 312 due to empty language instruction
+Skipping trajectory 316 due to empty language instruction
+Skipping trajectory 317 due to empty language instruction
+Skipping trajectory 326 due to empty language instruction
+Skipping trajectory 329 due to empty language instruction
+Skipping trajectory 333 due to empty language instruction
+Skipping trajectory 340 due to empty language instruction
+Skipping trajectory 342 due to empty language instruction
+Skipping trajectory 343 due to empty language instruction
+Skipping trajectory 344 due to empty language instruction
+Skipping trajectory 351 due to empty language instruction
+Skipping trajectory 356 due to empty language instruction
+Skipping trajectory 359 due to empty language instruction
+Skipping trajectory 360 due to empty language instruction
+Skipping trajectory 366 due to empty language instruction
+Skipping trajectory 368 due to empty language instruction
+Skipping trajectory 380 due to empty language instruction
+Skipping trajectory 381 due to empty language instruction
+Skipping trajectory 385 due to empty language instruction
+Skipping trajectory 389 due to empty language instruction
+Skipping trajectory 395 due to empty language instruction
+Skipping trajectory 396 due to empty language instruction
+Skipping trajectory 400 due to empty language instruction
+Skipping trajectory 406 due to empty language instruction
+Skipping trajectory 407 due to empty language instruction
+Skipping trajectory 416 due to empty language instruction
+Skipping trajectory 417 due to empty language instruction
+Skipping trajectory 419 due to empty language instruction
+Skipping trajectory 421 due to empty language instruction
+Skipping trajectory 422 due to empty language instruction
+Skipping trajectory 430 due to empty language instruction
+Skipping trajectory 435 due to empty language instruction
+Skipping trajectory 445 due to empty language instruction
+Skipping trajectory 448 due to empty language instruction
+Skipping trajectory 452 due to empty language instruction
+Skipping trajectory 462 due to empty language instruction
+Skipping trajectory 463 due to empty language instruction
+Skipping trajectory 468 due to empty language instruction
+Skipping trajectory 471 due to empty language instruction
+Skipping trajectory 472 due to empty language instruction
+Skipping trajectory 473 due to empty language instruction
+Skipping trajectory 479 due to empty language instruction
+Skipping trajectory 481 due to empty language instruction
+Skipping trajectory 505 due to empty language instruction
+Skipping trajectory 509 due to empty language instruction
+Skipping trajectory 511 due to empty language instruction
+Skipping trajectory 512 due to empty language instruction
+Skipping trajectory 516 due to empty language instruction
+Skipping trajectory 519 due to empty language instruction
+Skipping trajectory 520 due to empty language instruction
+Skipping trajectory 522 due to empty language instruction
+Getting All Step:  58%|█████▊    | 523/900 [00:00<00:00, 1039.37it/s]Getting All Step:  70%|██████▉   | 627/900 [00:00<00:00, 1016.31it/s]Getting All Step:  81%|████████  | 731/900 [00:00<00:00, 1023.68it/s]Getting All Step:  93%|█████████▎| 836/900 [00:00<00:00, 1029.49it/s]Getting All Step: 100%|██████████| 900/900 [00:00<00:00, 1030.43it/s]
+Skipping trajectory 527 due to empty language instruction
+Skipping trajectory 529 due to empty language instruction
+Skipping trajectory 533 due to empty language instruction
+Skipping trajectory 536 due to empty language instruction
+Skipping trajectory 544 due to empty language instruction
+Skipping trajectory 549 due to empty language instruction
+Skipping trajectory 552 due to empty language instruction
+Skipping trajectory 567 due to empty language instruction
+Skipping trajectory 574 due to empty language instruction
+Skipping trajectory 588 due to empty language instruction
+Skipping trajectory 590 due to empty language instruction
+Skipping trajectory 594 due to empty language instruction
+Skipping trajectory 599 due to empty language instruction
+Skipping trajectory 601 due to empty language instruction
+Skipping trajectory 609 due to empty language instruction
+Skipping trajectory 611 due to empty language instruction
+Skipping trajectory 616 due to empty language instruction
+Skipping trajectory 621 due to empty language instruction
+Skipping trajectory 624 due to empty language instruction
+Skipping trajectory 634 due to empty language instruction
+Skipping trajectory 635 due to empty language instruction
+Skipping trajectory 640 due to empty language instruction
+Skipping trajectory 646 due to empty language instruction
+Skipping trajectory 650 due to empty language instruction
+Skipping trajectory 652 due to empty language instruction
+Skipping trajectory 655 due to empty language instruction
+Skipping trajectory 656 due to empty language instruction
+Skipping trajectory 657 due to empty language instruction
+Skipping trajectory 661 due to empty language instruction
+Skipping trajectory 662 due to empty language instruction
+Skipping trajectory 667 due to empty language instruction
+Skipping trajectory 668 due to empty language instruction
+Skipping trajectory 670 due to empty language instruction
+Skipping trajectory 675 due to empty language instruction
+Skipping trajectory 684 due to empty language instruction
+Skipping trajectory 687 due to empty language instruction
+Skipping trajectory 688 due to empty language instruction
+Skipping trajectory 693 due to empty language instruction
+Skipping trajectory 698 due to empty language instruction
+Skipping trajectory 701 due to empty language instruction
+Skipping trajectory 704 due to empty language instruction
+Skipping trajectory 707 due to empty language instruction
+Skipping trajectory 710 due to empty language instruction
+Skipping trajectory 711 due to empty language instruction
+Skipping trajectory 716 due to empty language instruction
+Skipping trajectory 722 due to empty language instruction
+Skipping trajectory 725 due to empty language instruction
+Skipping trajectory 730 due to empty language instruction
+Skipping trajectory 733 due to empty language instruction
+Skipping trajectory 743 due to empty language instruction
+Skipping trajectory 744 due to empty language instruction
+Skipping trajectory 746 due to empty language instruction
+Skipping trajectory 747 due to empty language instruction
+Skipping trajectory 756 due to empty language instruction
+Skipping trajectory 766 due to empty language instruction
+Skipping trajectory 768 due to empty language instruction
+Skipping trajectory 769 due to empty language instruction
+Skipping trajectory 773 due to empty language instruction
+Skipping trajectory 779 due to empty language instruction
+Skipping trajectory 780 due to empty language instruction
+Skipping trajectory 793 due to empty language instruction
+Skipping trajectory 794 due to empty language instruction
+Skipping trajectory 802 due to empty language instruction
+Skipping trajectory 803 due to empty language instruction
+Skipping trajectory 807 due to empty language instruction
+Skipping trajectory 811 due to empty language instruction
+Skipping trajectory 812 due to empty language instruction
+Skipping trajectory 813 due to empty language instruction
+Skipping trajectory 829 due to empty language instruction
+Skipping trajectory 834 due to empty language instruction
+Skipping trajectory 835 due to empty language instruction
+Skipping trajectory 844 due to empty language instruction
+Skipping trajectory 846 due to empty language instruction
+Skipping trajectory 853 due to empty language instruction
+Skipping trajectory 856 due to empty language instruction
+Skipping trajectory 868 due to empty language instruction
+Skipping trajectory 872 due to empty language instruction
+Skipping trajectory 874 due to empty language instruction
+Skipping trajectory 876 due to empty language instruction
+Skipping trajectory 877 due to empty language instruction
+Skipping trajectory 878 due to empty language instruction
+Skipping trajectory 881 due to empty language instruction
+Skipping trajectory 884 due to empty language instruction
+Skipping trajectory 885 due to empty language instruction
+Skipping trajectory 889 due to empty language instruction
+Skipping trajectory 890 due to empty language instruction
+Skipping trajectory 900 due to empty language instruction
+Skipping trajectory 919 due to empty language instruction
+Skipping trajectory 921 due to empty language instruction
+Skipping trajectory 925 due to empty language instruction
+Skipping trajectory 926 due to empty language instruction
+Skipping trajectory 927 due to empty language instruction
+Skipping trajectory 938 due to empty language instruction
+Skipping trajectory 941 due to empty language instruction
+Skipping trajectory 942 due to empty language instruction
+Skipping trajectory 944 due to empty language instruction
+Skipping trajectory 948 due to empty language instruction
+Skipping trajectory 949 due to empty language instruction
+Skipping trajectory 953 due to empty language instruction
+Skipping trajectory 956 due to empty language instruction
+Skipping trajectory 958 due to empty language instruction
+Skipping trajectory 967 due to empty language instruction
+Skipping trajectory 969 due to empty language instruction
+Skipping trajectory 971 due to empty language instruction
+Skipping trajectory 972 due to empty language instruction
+Skipping trajectory 973 due to empty language instruction
+Skipping trajectory 980 due to empty language instruction
+Skipping trajectory 983 due to empty language instruction
+Skipping trajectory 985 due to empty language instruction
+Skipping trajectory 986 due to empty language instruction
+Skipping trajectory 987 due to empty language instruction
+Skipping trajectory 990 due to empty language instruction
+Skipping trajectory 991 due to empty language instruction
+Skipping trajectory 992 due to empty language instruction
+Skipping trajectory 999 due to empty language instruction
+Single-process summary: Processed 644 trajectories, skipped 256 empty trajectories
+Total steps: 21981 from 900 trajectories
+[RANK 0] Cached steps saved to /workspace/ml-vla-work/data/OXE_LEROBOT_TRAIN/bridge_orig_1.0.0_lerobot/meta/steps_data_index.pkl
+Initialized dataset bridge_orig_1.0.0_lerobot with EmbodimentTag.OXE_BRIDGE
+Dataset lengths: [21981]
+Merged dataset statistics saved to: /workspace/ml-vla-work/runs/finetune_action_head/dataset_statistics.json
+Used action keys (reordered): ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'gripper']
+Used state keys (reordered): ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'pad', 'gripper']
+Saved train-only dataset_statistics.json -> /workspace/ml-vla-work/runs/finetune_action_head/dataset_statistics.json (keys=['oxe_bridge'])
+Building VAL dataset (100 episodes, reusing train stats)...
+Getting All Step:   0%|          | 0/100 [00:00<?, ?it/s]Getting All Step:  95%|█████████▌| 95/100 [00:00<00:00, 944.71it/s]Getting All Step: 100%|██████████| 100/100 [00:00<00:00, 946.96it/s]
+Skipping trajectory 16 due to empty language instruction
+Skipping trajectory 18 due to empty language instruction
+Skipping trajectory 24 due to empty language instruction
+Skipping trajectory 33 due to empty language instruction
+Skipping trajectory 49 due to empty language instruction
+Skipping trajectory 221 due to empty language instruction
+Skipping trajectory 264 due to empty language instruction
+Skipping trajectory 293 due to empty language instruction
+Skipping trajectory 299 due to empty language instruction
+Skipping trajectory 334 due to empty language instruction
+Skipping trajectory 336 due to empty language instruction
+Skipping trajectory 350 due to empty language instruction
+Skipping trajectory 354 due to empty language instruction
+Skipping trajectory 364 due to empty language instruction
+Skipping trajectory 369 due to empty language instruction
+Skipping trajectory 386 due to empty language instruction
+Skipping trajectory 398 due to empty language instruction
+Skipping trajectory 418 due to empty language instruction
+Skipping trajectory 424 due to empty language instruction
+Skipping trajectory 426 due to empty language instruction
+Skipping trajectory 428 due to empty language instruction
+Skipping trajectory 466 due to empty language instruction
+Skipping trajectory 493 due to empty language instruction
+Skipping trajectory 506 due to empty language instruction
+Skipping trajectory 528 due to empty language instruction
+Skipping trajectory 538 due to empty language instruction
+Skipping trajectory 554 due to empty language instruction
+Skipping trajectory 581 due to empty language instruction
+Skipping trajectory 622 due to empty language instruction
+Skipping trajectory 638 due to empty language instruction
+Skipping trajectory 732 due to empty language instruction
+Skipping trajectory 763 due to empty language instruction
+Skipping trajectory 765 due to empty language instruction
+Skipping trajectory 790 due to empty language instruction
+Skipping trajectory 896 due to empty language instruction
+Skipping trajectory 928 due to empty language instruction
+Single-process summary: Processed 64 trajectories, skipped 36 empty trajectories
+Total steps: 2201 from 100 trajectories
+[RANK 0] Cached steps saved to /workspace/ml-vla-work/data/OXE_LEROBOT_VAL/bridge_orig_1.0.0_lerobot/meta/steps_data_index.pkl
+Initialized dataset bridge_orig_1.0.0_lerobot with EmbodimentTag.OXE_BRIDGE
+Dataset lengths: [2201]
+Pre-fetching 30 fixed validation batches (120 samples)...
+Pre-fetched 30 validation batches OK.
+Loading Base checkpoint strictly: /workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt
+11/28 [07:04:06] INFO     | >> [*] Loading from local checkpoint path `/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt`                                      share_tools.py:370
+                 INFO     | >> [*]  normalised config from version_id=None to '0.21'                                                                                                   share_tools.py:522
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 16.65it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 16.63it/s]
+Total number of DiT parameters:  157032448
+Parameters: total=4599.29M, trainable=161.47M (3.51%), frozen=4437.82M
+Trainable top modules: ['action_model'] | Frozen top modules: ['qwen_vl_interface']
+--- Smoke test: 1 real batch forward/backward ---
+SMOKE TEST PASSED! loss=0.48502, action_model_grads=244, peak_vram_gb=11.06
+[Eval] Step 0 (Base reference) | val_loss=0.28131
+[Train] Step    1/400 | loss=0.29293 (avg20=0.29293) | grad_norm=0.834 | lr=7.50e-07 | elapsed=36.4s
+[Train] Step   20/400 | loss=0.18226 (avg20=0.25118) | grad_norm=0.348 | lr=1.50e-05 | elapsed=468.0s
+[Train] Step   40/400 | loss=0.14051 (avg20=0.19945) | grad_norm=0.370 | lr=3.00e-05 | elapsed=802.2s
+[Train] Step   60/400 | loss=0.18724 (avg20=0.18060) | grad_norm=0.566 | lr=2.98e-05 | elapsed=1136.4s
+[Train] Step   80/400 | loss=0.17664 (avg20=0.17791) | grad_norm=0.303 | lr=2.92e-05 | elapsed=1470.5s
+[Train] Step  100/400 | loss=0.18303 (avg20=0.17353) | grad_norm=0.412 | lr=2.83e-05 | elapsed=1804.4s
+[Eval]  Step  100/400 | val_loss=0.20069 | elapsed=1927.4s
+  >>> New BEST trained checkpoint at step 100 (val_loss=0.20069), saving...
+[Train] Step  120/400 | loss=0.13657 (avg20=0.16571) | grad_norm=0.300 | lr=2.71e-05 | elapsed=2303.1s
+[Train] Step  140/400 | loss=0.19305 (avg20=0.18505) | grad_norm=0.335 | lr=2.55e-05 | elapsed=2637.1s
+[Train] Step  160/400 | loss=0.22337 (avg20=0.18605) | grad_norm=0.420 | lr=2.38e-05 | elapsed=2971.4s
+[Train] Step  180/400 | loss=0.13130 (avg20=0.15975) | grad_norm=0.398 | lr=2.18e-05 | elapsed=3305.4s
+[Train] Step  200/400 | loss=0.15051 (avg20=0.15673) | grad_norm=0.300 | lr=1.97e-05 | elapsed=3639.5s
+[Eval]  Step  200/400 | val_loss=0.19431 | elapsed=3762.6s
+  >>> New BEST trained checkpoint at step 200 (val_loss=0.19431), saving...
+[Train] Step  220/400 | loss=0.17949 (avg20=0.16481) | grad_norm=0.478 | lr=1.75e-05 | elapsed=4137.0s
+[Train] Step  240/400 | loss=0.15170 (avg20=0.15426) | grad_norm=0.349 | lr=1.53e-05 | elapsed=4472.9s
+[Train] Step  260/400 | loss=0.12895 (avg20=0.15918) | grad_norm=0.308 | lr=1.32e-05 | elapsed=4806.9s
+[Train] Step  280/400 | loss=0.16856 (avg20=0.16850) | grad_norm=0.430 | lr=1.13e-05 | elapsed=5141.1s
+[Train] Step  300/400 | loss=0.19439 (avg20=0.14630) | grad_norm=0.308 | lr=9.47e-06 | elapsed=5475.5s
+[Eval]  Step  300/400 | val_loss=0.18937 | elapsed=5598.7s
+  >>> New BEST trained checkpoint at step 300 (val_loss=0.18937), saving...
+[Train] Step  320/400 | loss=0.15675 (avg20=0.15123) | grad_norm=0.370 | lr=7.92e-06 | elapsed=5981.4s
+[Train] Step  340/400 | loss=0.15436 (avg20=0.14962) | grad_norm=0.284 | lr=6.67e-06 | elapsed=6316.0s
+[Train] Step  360/400 | loss=0.11383 (avg20=0.15472) | grad_norm=0.343 | lr=5.75e-06 | elapsed=6650.2s
+[Train] Step  380/400 | loss=0.09721 (avg20=0.16887) | grad_norm=0.230 | lr=5.19e-06 | elapsed=6984.4s
+[Train] Step  400/400 | loss=0.11569 (avg20=0.15428) | grad_norm=0.296 | lr=5.00e-06 | elapsed=7318.9s
+[Eval]  Step  400/400 | val_loss=0.18700 | elapsed=7442.1s
+  >>> New BEST trained checkpoint at step 400 (val_loss=0.18700), saving...
+===== TRAINING COMPLETE =====
+{
+  "base_checkpoint": "StarVLA/Qwen3VL-GR00T-Bridge-RT-1/checkpoints/steps_20000_pytorch_model.pt",
+  "dataset_subset": "IPEC-COMMUNITY/bridge_orig_lerobot chunk-000 (900 train / 100 val complete episodes, seed=42)",
+  "frozen_modules": [
+    "qwen_vl_interface"
+  ],
+  "trainable_modules": [
+    "action_model"
+  ],
+  "total_params": 4599288583,
+  "trainable_params": 161472775,
+  "trainable_ratio_pct": 3.51,
+  "hyperparameters": {
+    "seed": 42,
+    "per_device_batch_size": 4,
+    "grad_accum": 4,
+    "effective_batch_size": 16,
+    "max_train_steps": 400,
+    "lr": 3e-05,
+    "min_lr": 5e-06,
+    "warmup_steps": 40,
+    "weight_decay": 1e-08,
+    "max_grad_norm": 1.0,
+    "repeated_diffusion_steps": 4
+  },
+  "selection_rule": "Lowest mean action_loss on 30 fixed batches (120 samples) from 100 held-out val episodes among trained steps {100,200,300,400}",
+  "base_step0_val_loss": 0.2813144457836946,
+  "best_step": 400,
+  "best_val_loss": 0.18700292656819026,
+  "eval_history": [
+    {
+      "step": 0,
+      "val_loss": 0.2813144457836946,
+      "note": "base_reference"
+    },
+    {
+      "step": 100,
+      "val_loss": 0.20068622305989264
+    },
+    {
+      "step": 200,
+      "val_loss": 0.19431334262092909
+    },
+    {
+      "step": 300,
+      "val_loss": 0.18937088871995608
+    },
+    {
+      "step": 400,
+      "val_loss": 0.18700292656819026
+    }
+  ],
+  "total_time_s": 7482.7,
+  "peak_vram_gb": 13.02
+}
+===== [3/3] Independent subprocess strict reload test on Final =====
+/workspace/mamba/envs/mlvla_star/lib/python3.10/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+11/28 [09:13:16] WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='ur5_robochallenge' has no                 
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+                 WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='arx5_robochallenge' has no                
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+                 WARNING  | >>  DataConfig for                    registry.py:70
+                          robot_type='dosw1_robochallenge' has no               
+                          `embodiment_tag` classvar; defaulting                 
+                          to EmbodimentTag.NEW_EMBODIMENT.                      
+                 INFO     | >> PolicyServerWrapper: loading policy_wrapper.py:48
+                          framework from                                        
+                          /workspace/ml-vla-work/runs/finet                     
+                          une_action_head/checkpoints/final                     
+                          _pytorch_model.pt                                     
+                 INFO     | >> [*] Loading from local         share_tools.py:370
+                          checkpoint path                                       
+                          `/workspace/ml-vla-work/runs/finetu                   
+                          ne_action_head/checkpoints/final_py                   
+                          torch_model.pt`                                       
+                 INFO     | >> [*]  normalised config from    share_tools.py:522
+                          version_id=None to '0.21'                             
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 19.78it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 19.75it/s]
+Total number of DiT parameters:  157032448
+11/28 [09:13:41] INFO     | >> [*] Loading from local         share_tools.py:370
+                          checkpoint path                                       
+                          `/workspace/ml-vla-work/runs/finetu                   
+                          ne_action_head/checkpoints/final_py                   
+                          torch_model.pt`                                       
+                 INFO     | >> [*]  normalised config from    share_tools.py:522
+                          version_id=None to '0.21'                             
+                 INFO     | >> [*] Loading from local         share_tools.py:370
+                          checkpoint path                                       
+                          `/workspace/ml-vla-work/runs/finetu                   
+                          ne_action_head/checkpoints/final_py                   
+                          torch_model.pt`                                       
+                 INFO     | >> [*]  normalised config from    share_tools.py:522
+                          version_id=None to '0.21'                             
+                 INFO     | >> [*] Loading from local         share_tools.py:370
+                          checkpoint path                                       
+                          `/workspace/ml-vla-work/runs/finetu                   
+                          ne_action_head/checkpoints/final_py                   
+                          torch_model.pt`                                       
+11/28 [09:13:42] INFO     | >> [*]  normalised config from    share_tools.py:522
+                          version_id=None to '0.21'                             
+                 INFO     | >> PolicyNormProcessor  policy_norm_processor.py:320
+                          ready:                                                
+                          robot_type=oxe_bridge,                                
+                          unnorm_key=oxe_bridge,                                
+                          action_keys=['action.x',                              
+                          'action.y', 'action.z',                               
+                          'action.roll',                                        
+                          'action.pitch',                                       
+                          'action.yaw',                                         
+                          'action.gripper']                                     
+                          (dims=[1, 1, 1, 1, 1, 1,                              
+                          1]),                                                  
+                          state_keys=['state.x',                                
+                          'state.y', 'state.z',                                 
+                          'state.roll',                                         
+                          'state.pitch',                                        
+                          'state.yaw', 'state.pad',                             
+                          'state.gripper']                                      
+                 INFO     | >> PolicyServerWrapper ready:   policy_wrapper.py:84
+                          action_chunk_size=16,                                 
+                          default_unnorm_key=oxe_bridge,                        
+                          available_unnorm_keys=['oxe_bridg                     
+                          e'], action_keys=['action.x',                         
+                          'action.y', 'action.z',                               
+                          'action.roll', 'action.pitch',                        
+                          'action.yaw', 'action.gripper'],                      
+                          state_keys=['state.x', 'state.y',                     
+                          'state.z', 'state.roll',                              
+                          'state.pitch', 'state.yaw',                           
+                          'state.pad', 'state.gripper']                         
+                 INFO     | >> [*] Loading from local         share_tools.py:370
+                          checkpoint path                                       
+                          `/workspace/ml-vla-work/runs/finetu                   
+                          ne_action_head/checkpoints/final_py                   
+                          torch_model.pt`                                       
+                 INFO     | >> [*]  normalised config from    share_tools.py:522
+                          version_id=None to '0.21'                             
+                 INFO     | >> PolicyNormProcessor  policy_norm_processor.py:320
+                          ready:                                                
+                          robot_type=oxe_bridge,                                
+                          unnorm_key=oxe_bridge,                                
+                          action_keys=['action.x',                              
+                          'action.y', 'action.z',                               
+                          'action.roll',                                        
+                          'action.pitch',                                       
+                          'action.yaw',                                         
+                          'action.gripper']                                     
+                          (dims=[1, 1, 1, 1, 1, 1,                              
+                          1]),                                                  
+                          state_keys=['state.x',                                
+                          'state.y', 'state.z',                                 
+                          'state.roll',                                         
+                          'state.pitch',                                        
+                          'state.yaw', 'state.pad',                             
+                          'state.gripper']                                      
+INDEPENDENT RELOAD OK! action_shape=(1, 16, 7), qwen_vlm_max_diff=0.00e+00, action_model_max_diff=0.00310
+Final full ckpt size (GB): 10.30
+Final action-head-only size (GB): 0.65
+========== FINETUNE ALL OK ==========

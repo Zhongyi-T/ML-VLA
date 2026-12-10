@@ -1,0 +1,3 @@
+model,trained_module,T1_success,T1_episodes,T1_rate_pct,T2_success,T2_episodes,T2_rate_pct,B_SimplerScore_pct
+Base,None (pretrained Base),6,10,60.0,10,10,100.0,80.0
+Final,"action_model (DiT-B, qwen_vl_interface frozen)",8,10,80.0,10,10,100.0,90.0
