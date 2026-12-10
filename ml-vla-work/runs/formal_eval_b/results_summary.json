@@ -1,0 +1,29 @@
+{
+  "Base": {
+    "model": "Base",
+    "trained_module": "None (pretrained Base)",
+    "T1_success": 6,
+    "T1_episodes": 10,
+    "T1_rate_pct": 60.0,
+    "T2_success": 10,
+    "T2_episodes": 10,
+    "T2_rate_pct": 100.0,
+    "B_SimplerScore_pct": 80.0
+  },
+  "Final": {
+    "model": "Final",
+    "trained_module": "action_model (DiT-B, qwen_vl_interface frozen)",
+    "T1_success": 8,
+    "T1_episodes": 10,
+    "T1_rate_pct": 80.0,
+    "T2_success": 10,
+    "T2_episodes": 10,
+    "T2_rate_pct": 100.0,
+    "B_SimplerScore_pct": 90.0
+  },
+  "Delta_Final_minus_Base_pp": {
+    "T1_pp": 20.0,
+    "T2_pp": 0.0,
+    "B_SimplerScore_pp": 10.0
+  }
+}

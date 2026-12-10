@@ -4,6 +4,25 @@
 
 ---
 
+## 期末交付与正式实验结果
+
+- [工作补全与结果核查](final_submission/01_工作补全与结果.md)
+- [PPT制作素材与视频索引](final_submission/02_PPT制作素材与视频索引.md)
+- [期末Report报告](final_submission/03_期末Report报告.md)
+
+| 模型 | T1：勺子放毛巾 | T2：茄子放篮子 | 两任务平均 |
+|---|---:|---:|---:|
+| Base | 6/10（60%） | 10/10（100%） | 80% |
+| Final：动作头微调 | 8/10（80%） | 10/10（100%） | 90% |
+
+[逐次结果](ml-vla-work/runs/formal_eval_b/episodes.csv) · [40个正式视频](ml-vla-work/runs/formal_eval_b/videos) · [训练总结](ml-vla-work/runs/finetune_action_head/train_summary.json)
+
+本次为冻结Qwen骨干的动作头微调，不是LoRA。900/100轨迹划分后，加载器过滤空指令，实际参与采样的轨迹为644/64条、有效步为21981/2201；数据详情、定性与定量分析、效率及结论边界见报告。没有新增优化实验。
+
+`configs/`、`data_prep/`、`results/dev_sanity/`与根目录`scripts/`保留先前主分支成果；`ml-vla-work/`归档本次微调及正式评测记录，`final_submission/assets/`包含曲线与关键帧。以下原有目录结构章节描述先前Base与数据准备部分。
+
+---
+
 ## 1. 选型与固定版本清单
 
 | 项目 | 选定内容 | 固定版本 / Commit / Revision |
@@ -14,7 +33,7 @@
 | 训练 / 推理框架 | `starVLA` (`QwenGR00T`) | `3422b9f2387b6f682cf02802904a77b23ab13afd` |
 | 仿真环境 | `SimplerEnv` + `ManiSkill2_real2sim` | `eddb5690749a1e34267807c0f7b5eede323918d7` / `ef7a4d4fdf4b69f2c2154db5b15b9ac8dfe10682` |
 | 微调数据集 | `IPEC-COMMUNITY/bridge_orig_lerobot`（LeRobot v2.0） | `0e9d76d07e9df3ea3eba257b2520d4913833fad2`（本次使用 `chunk-000` 前 1,000 条完整 WidowX 轨迹、`image_0` 单视角，共 36,027 帧） |
-| 轻量微调模块 | 冻结 `qwen_vl_interface`，仅微调 Action Head（DiT-B） | 见后续 `train` 阶段 |
+| 轻量微调模块 | 冻结 `qwen_vl_interface`，仅微调 Action Head（DiT-B） | 已训练400步，更新参数占3.51% |
 | B 类评测任务 | T1：`widowx_spoon_on_towel`；T2：`widowx_put_eggplant_in_basket` | Base / Final 各任务 10 次，共 40 次 |
 
 - **WidowX 训练依据**：[StarVLA 官方模型卡](https://huggingface.co/StarVLA/Qwen3VL-GR00T-Bridge-RT-1/tree/8ddb8116d5bd2953931619cfa9d60f278aeebceb) 与 [StarVLA SimplerEnv 文档](https://github.com/starVLA/starVLA/blob/3422b9f2387b6f682cf02802904a77b23ab13afd/examples/SimplerEnv/README.md) 明确记录该 20K checkpoint 使用 Bridge / WidowX 数据训练，并给出 SimplerEnv WidowX Visual Matching 评测接口。
@@ -30,9 +49,10 @@
   - 使用 `chunk-000`（1,000 条完整 WidowX 轨迹、36,027 帧、5 Hz、`image_0` 单视角），已通过 `starVLA/dataloader/lerobot_datasets.py` 接口验证
   - 真实样本展示：`data_prep/sample_ep0_frame0.png` 与 `data_prep/sample_inspection.json`
   - 完整轨迹级划分（`seed=42`，90%/10%）：`data_prep/splits/`（900 条训练 / 100 条验证，交集为 0）
-- [ ] **动作头轻量微调与 Final Checkpoint 选择**：待执行（使用 `data_prep/splits/`，保存 `train_log.txt` 与 `checkpoint_link.txt`）
-- [ ] **B 类 40 次正式闭环评测**：待执行（冻结正式初始状态清单，避开开发用 episode 0，导出 `episodes.csv`、`results.csv` 与代表性视频）
-- [ ] **实验报告（≤10 页 PDF）**：待完成
+- [x] **动作头轻量微调与 Final Checkpoint 选择**：完成400步，固定验证loss从0.281314降至0.187003，Final为step400。训练记录在 `ml-vla-work/runs/finetune_action_head/`，大权重不纳入Git。
+- [x] **B 类 40 次正式闭环评测**：Base/Final各任务10次，使用episode1～10；逐次结果、种子、日志及40个视频在 `ml-vla-work/runs/formal_eval_b/`。
+- [x] **Markdown实验报告与PPT素材**：三份交付文档和配套图表在 `final_submission/`。
+- [ ] **PDF格式导出**：本仓库提交报告Markdown正文，尚未生成PDF。
 
 ---
 
@@ -105,4 +125,4 @@ python scripts/inspect_and_split_bridge.py \
   --seed 42 --val-ratio 0.1
 ```
 
-> 后续微调训练命令（`train.sh`）、训练日志（`train_log.txt`）、Final checkpoint 下载链接（`checkpoint_link.txt`）及 40 次正式评测脚本与结果（`evaluate.py`、`results.csv`、`episodes.csv`）将在下一阶段补充提交。
+> 已有实际训练入口 `run_finetune.sh`、评测入口 `run_formal_eval.sh`，训练和评测Python代码位于 `ml-vla-work/scripts/`。历史脚本/配置保留原机器 `/workspace/...` 路径，本次未重新执行迁移验证。模型权重、原始训练数据、环境与缓存不纳入Git；权重文件位置及大小记录在 `ml-vla-work/experiment_manifest.json`，未提供公网权重下载地址。

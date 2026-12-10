@@ -1,0 +1,157 @@
+===== [1/4] Freeze formal evaluation initial states (episodes 1-10, excluding dev ep 0) =====
+Frozen init states saved -> /workspace/ml-vla-work/runs/formal_eval_b/eval_init_states.json
+===== [2/4] Write seeded policy server & formal evaluate.py =====
+===== [3/4] Independent-process formal eval for Base =====
+Policy server ready on port 10093 (34s)
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/sapien/core/renderer_config.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[2026-11-29 05:34:14.481] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 05:34:14.481] [svulkan2] [warning] Continue without GLFW.
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.get_language_instruction to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.get_language_instruction` for environment variables or `env.get_wrapper_attr('get_language_instruction')` that will search the reminding wrappers.[0m
+  logger.warn(
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.is_final_subtask to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.is_final_subtask` for environment variables or `env.get_wrapper_attr('is_final_subtask')` that will search the reminding wrappers.[0m
+  logger.warn(
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.robot_uid to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.robot_uid` for environment variables or `env.get_wrapper_attr('robot_uid')` that will search the reminding wrappers.[0m
+  logger.warn(
+*** policy_setup: widowx_bridge, unnorm_key: oxe_bridge ***
+*** policy_setup: widowx_bridge, unnorm_key: oxe_bridge, server_meta: {'env': 'starvla_policy_server', 'ckpt_path': '/workspace/ml-vla-work/runs/base/checkpoints/steps_20000_pytorch_model.pt', 'action_chunk_size': 16, 'available_unnorm_keys': ['oxe_bridge', 'oxe_rt1'], 'default_unnorm_key': None} ***
+[Base] T1 ep01 (seed=1001) | success=True | steps=120 | time=348.5s | exc=None
+[2026-11-29 05:40:02.944] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 05:40:02.944] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep02 (seed=1002) | success=True | steps=120 | time=349.7s | exc=None
+[2026-11-29 05:45:52.671] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 05:45:52.671] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep03 (seed=1003) | success=False | steps=120 | time=348.0s | exc=None
+[2026-11-29 05:51:40.664] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 05:51:40.664] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep04 (seed=1004) | success=False | steps=120 | time=350.6s | exc=None
+[2026-11-29 05:57:31.284] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 05:57:31.284] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep05 (seed=1005) | success=False | steps=120 | time=349.5s | exc=None
+[2026-11-29 06:03:20.814] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:03:20.814] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep06 (seed=1006) | success=True | steps=120 | time=350.3s | exc=None
+[2026-11-29 06:09:11.118] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:09:11.118] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep07 (seed=1007) | success=False | steps=120 | time=349.4s | exc=None
+[2026-11-29 06:15:00.531] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:15:00.531] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep08 (seed=1008) | success=True | steps=120 | time=347.6s | exc=None
+[2026-11-29 06:20:48.134] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:20:48.134] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep09 (seed=1009) | success=True | steps=120 | time=341.4s | exc=None
+[2026-11-29 06:26:29.576] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:26:29.576] [svulkan2] [warning] Continue without GLFW.
+[Base] T1 ep10 (seed=1010) | success=True | steps=120 | time=153.5s | exc=None
+[2026-11-29 06:29:03.089] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:29:03.089] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep01 (seed=2001) | success=True | steps=120 | time=153.1s | exc=None
+[2026-11-29 06:31:36.150] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:31:36.150] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep02 (seed=2002) | success=True | steps=120 | time=154.4s | exc=None
+[2026-11-29 06:34:10.525] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:34:10.525] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep03 (seed=2003) | success=True | steps=120 | time=152.8s | exc=None
+[2026-11-29 06:36:43.302] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:36:43.302] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep04 (seed=2004) | success=True | steps=120 | time=153.0s | exc=None
+[2026-11-29 06:39:16.263] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:39:16.263] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep05 (seed=2005) | success=True | steps=120 | time=152.9s | exc=None
+[2026-11-29 06:41:49.120] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:41:49.120] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep06 (seed=2006) | success=True | steps=120 | time=152.8s | exc=None
+[2026-11-29 06:44:21.955] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:44:21.955] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep07 (seed=2007) | success=True | steps=120 | time=152.8s | exc=None
+[2026-11-29 06:46:54.799] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:46:54.799] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep08 (seed=2008) | success=True | steps=120 | time=152.8s | exc=None
+[2026-11-29 06:49:27.615] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:49:27.615] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep09 (seed=2009) | success=True | steps=120 | time=152.9s | exc=None
+[2026-11-29 06:52:00.509] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:52:00.509] [svulkan2] [warning] Continue without GLFW.
+[Base] T2 ep10 (seed=2010) | success=True | steps=120 | time=153.0s | exc=None
+[Base] Completed 20 episodes -> /workspace/ml-vla-work/runs/formal_eval_b/episodes_Base.csv
+===== [3/4] Independent-process formal eval for Final =====
+Policy server ready on port 10093 (44s)
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/sapien/core/renderer_config.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[2026-11-29 06:55:23.692] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:55:23.692] [svulkan2] [warning] Continue without GLFW.
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.get_language_instruction to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.get_language_instruction` for environment variables or `env.get_wrapper_attr('get_language_instruction')` that will search the reminding wrappers.[0m
+  logger.warn(
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.is_final_subtask to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.is_final_subtask` for environment variables or `env.get_wrapper_attr('is_final_subtask')` that will search the reminding wrappers.[0m
+  logger.warn(
+/workspace/mamba/envs/mlvla_sim/lib/python3.10/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.robot_uid to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.robot_uid` for environment variables or `env.get_wrapper_attr('robot_uid')` that will search the reminding wrappers.[0m
+  logger.warn(
+*** policy_setup: widowx_bridge, unnorm_key: oxe_bridge ***
+*** policy_setup: widowx_bridge, unnorm_key: oxe_bridge, server_meta: {'env': 'starvla_policy_server', 'ckpt_path': '/workspace/ml-vla-work/runs/finetune_action_head/checkpoints/final_pytorch_model.pt', 'action_chunk_size': 16, 'available_unnorm_keys': ['oxe_bridge'], 'default_unnorm_key': 'oxe_bridge', 'action_keys': ['action.x', 'action.y', 'action.z', 'action.roll', 'action.pitch', 'action.yaw', 'action.gripper'], 'state_keys': ['state.x', 'state.y', 'state.z', 'state.roll', 'state.pitch', 'state.yaw', 'state.pad', 'state.gripper']} ***
+[Final] T1 ep01 (seed=1001) | success=True | steps=120 | time=151.3s | exc=None
+[2026-11-29 06:57:54.954] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 06:57:54.954] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep02 (seed=1002) | success=True | steps=120 | time=148.9s | exc=None
+[2026-11-29 07:00:23.835] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:00:23.835] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep03 (seed=1003) | success=False | steps=120 | time=149.1s | exc=None
+[2026-11-29 07:02:52.913] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:02:52.913] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep04 (seed=1004) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:05:21.934] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:05:21.934] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep05 (seed=1005) | success=False | steps=120 | time=149.2s | exc=None
+[2026-11-29 07:07:51.094] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:07:51.094] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep06 (seed=1006) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:10:20.131] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:10:20.131] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep07 (seed=1007) | success=True | steps=120 | time=149.2s | exc=None
+[2026-11-29 07:12:49.281] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:12:49.281] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep08 (seed=1008) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:15:18.255] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:15:18.255] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep09 (seed=1009) | success=True | steps=120 | time=149.4s | exc=None
+[2026-11-29 07:17:47.635] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:17:47.635] [svulkan2] [warning] Continue without GLFW.
+[Final] T1 ep10 (seed=1010) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:20:16.637] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:20:16.637] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep01 (seed=2001) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:22:45.624] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:22:45.624] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep02 (seed=2002) | success=True | steps=120 | time=149.3s | exc=None
+[2026-11-29 07:25:14.969] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:25:14.969] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep03 (seed=2003) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:27:44.016] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:27:44.016] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep04 (seed=2004) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:30:12.994] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:30:12.994] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep05 (seed=2005) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:32:41.996] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:32:41.996] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep06 (seed=2006) | success=True | steps=120 | time=149.0s | exc=None
+[2026-11-29 07:35:11.016] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:35:11.016] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep07 (seed=2007) | success=True | steps=120 | time=149.1s | exc=None
+[2026-11-29 07:37:40.085] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:37:40.085] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep08 (seed=2008) | success=True | steps=120 | time=149.1s | exc=None
+[2026-11-29 07:40:09.221] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:40:09.221] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep09 (seed=2009) | success=True | steps=120 | time=149.2s | exc=None
+[2026-11-29 07:42:38.463] [svulkan2] [error] GLFW error: X11: Failed to open display 
+[2026-11-29 07:42:38.463] [svulkan2] [warning] Continue without GLFW.
+[Final] T2 ep10 (seed=2010) | success=True | steps=120 | time=149.2s | exc=None
+[Final] Completed 20 episodes -> /workspace/ml-vla-work/runs/formal_eval_b/episodes_Final.csv
+===== [4/4] Aggregate episodes.csv & results.csv =====
+
+================ B-CLASS FORMAL RESULTS (40 EPISODES) ================
+Base  | T1: 6/10 (60.0%) | T2: 10/10 (100.0%) | B-SimplerScore: 80.0%
+Final | T1: 8/10 (80.0%) | T2: 10/10 (100.0%) | B-SimplerScore: 90.0%
+Delta (Final - Base) | T1: +20.0 pp | T2: +0.0 pp | B-SimplerScore: +10.0 pp
+======================================================================
+========== FORMAL EVAL 40 EPISODES ALL OK ==========
